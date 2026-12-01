@@ -185,7 +185,7 @@ namespace smartlink {
      */
     //% group="Button"
     //% weight=93
-    //% block="serial port button %myButton equal %button"
+    //% block="button data %myButton equal %button"
     export function appButton(myButton: string, button: string): boolean {
         myButton = myButton + "#";
         if (myButton == button) {
@@ -367,7 +367,7 @@ namespace smartlink {
      */
     //% group="Joystick"
     //% weight=89
-    //% block="serial port joystick data %s equal %axis"
+    //% block="joystick data %s equal %axis"
     export function joystickIsFrame(s: string, axis: AppJoystick): boolean {
         s = s + "#";
         const ok = joystickCheckFrame(s, axis);
@@ -458,7 +458,7 @@ namespace smartlink {
      */
     //% group="Seek bar"
     //% weight=87
-    //% block="serial port seek bar data %s equal %bar"
+    //% block="seek bar data %s equal %bar"
     export function seekBarIsFrame(s: string, bar: AppSeekBar): boolean {
         s = s + "#";
         const ok = seekBarCheckFrame(s, bar);
@@ -558,7 +558,7 @@ namespace smartlink {
      */
     //% group="Gravity"
     //% weight=85
-    //% block="serial port gravity data %s equal %axis"
+    //% block="gravity data %s equal %axis"
     export function gravityIsFrame(s: string, axis: AppGravity): boolean {
         s = s + "#";
         const ok = gravityCheckFrame(s, axis);
@@ -645,7 +645,7 @@ namespace smartlink {
      */
     //% group="RGB color"
     //% weight=83
-    //% block="serial port rgb color data %s equal %color"
+    //% block="rgb color data %s equal %color"
     export function rgbColorIsFrame(s: string, color: AppRgbColor): boolean {
         s = s + "#";
         const ok = rgbColorCheckFrame(s, color);
