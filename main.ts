@@ -149,15 +149,19 @@ namespace smartlink {
 
     // Joystick internal cache: The frame string of the last successful judgment
     let joystickCachedFrame: string = "";
+    //let joystickDataIs: boolean  = false;
 
     // Seek bat internal cache: The frame string of the last successful judgment
     let seekBarCachedFrame: string = "";
+    //let seekBarDataIs: boolean  = false;
 
     // Gravity internal cache: The frame string of the last successful judgment
     let gravityCachedFrame: string = "";
+    //let gravityDataIs: boolean  = false;
 
     // RGB color internal cache: The frame string of the last successful judgment
     let rgbColorCachedFrame: string = "";
+    //let rgbColorDataIs: boolean  = false;
 
     /**
      * Send a string to the left and right text fields of the APP via Bluetooth serial port.
@@ -347,6 +351,8 @@ namespace smartlink {
     /** Extract values (0 to 255) from valid frames without checking */
     function extractJoystickValue(s: string): number {
         const n = s.length;
+        if (n < 7) return 0;
+
         const xStart = 11;
         const xEnd = n - 2;
         let v = 0;
@@ -371,7 +377,7 @@ namespace smartlink {
     export function joystickIsFrame(s: string, axis: AppJoystick): boolean {
         s = s + "#";
         const ok = joystickCheckFrame(s, axis);
-        if (ok) joystickCachedFrame = s;
+        if (ok) {joystickCachedFrame = s;} else {joystickCachedFrame = "";}
         return ok;
     }
 
@@ -441,6 +447,8 @@ namespace smartlink {
     /** Extract values (0 to 255) from valid frames without checking */
     function extractSeekBarValue(s: string): number {
         const n = s.length;
+        if(n < 6) return 0;
+
         const xStart = 9;
         const xEnd = n - 2;
         let v = 0;
@@ -462,7 +470,7 @@ namespace smartlink {
     export function seekBarIsFrame(s: string, bar: AppSeekBar): boolean {
         s = s + "#";
         const ok = seekBarCheckFrame(s, bar);
-        if (ok) seekBarCachedFrame = s;
+        if (ok) { seekBarCachedFrame = s; } else { seekBarCachedFrame = "";}
         return ok;
     }
 
@@ -475,7 +483,7 @@ namespace smartlink {
     //% weight=86
     //% block="read seek bar %bar data"
     export function readSeekBarValue(bar: AppSeekBar): number {
-        //if (!seekBarCheckFrame(joystickCachedFrame, bar)) return 0;
+        //if (!seekBarCheckFrame(seekBarCachedFrame, bar)) return 0;
         return extractSeekBarValue(seekBarCachedFrame);
     }
 
@@ -538,6 +546,8 @@ namespace smartlink {
     /** Extract values (0 to 255) from valid frames without checking */
     function extractGravityValue(s: string): number {
         const n = s.length;
+        if(n < 7) return 0;
+
         const xStart = 11;
         const xEnd = n - 2;
         let v = 0;
@@ -562,7 +572,7 @@ namespace smartlink {
     export function gravityIsFrame(s: string, axis: AppGravity): boolean {
         s = s + "#";
         const ok = gravityCheckFrame(s, axis);
-        if (ok) gravityCachedFrame = s;
+        if (ok) { gravityCachedFrame = s; } else { gravityCachedFrame = "";}
         return ok;
     }
 
@@ -628,6 +638,8 @@ namespace smartlink {
     /** Extract values (0 to 255) from valid frames without checking */
     function extractRgbColorValue(s: string): number {
         const n = s.length;
+        if(n < 6) return 0;
+
         const xStart = 9;
         const xEnd = n - 2;
         let v = 0;
@@ -649,7 +661,7 @@ namespace smartlink {
     export function rgbColorIsFrame(s: string, color: AppRgbColor): boolean {
         s = s + "#";
         const ok = rgbColorCheckFrame(s, color);
-        if (ok) rgbColorCachedFrame = s;
+        if (ok) { rgbColorCachedFrame = s; } else { rgbColorCachedFrame = "";}
         return ok;
     }
 
@@ -662,7 +674,7 @@ namespace smartlink {
     //% weight=82
     //% block="read rgb color %color data"
     export function rgbColorValue(color: AppRgbColor): number {
-        //if (!rgbColorCheckFrame(rgbColorCachedFrame, bar)) return 0;
+        //if (!rgbColorCheckFrame(rgbColorCachedFrame, color)) return 0;
         return extractRgbColorValue(rgbColorCachedFrame);
     }
 }
