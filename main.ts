@@ -590,7 +590,7 @@ namespace smartlink {
     }
 
     /**
-     * RGB color data frame parser
+     * Color picker data frame parser
      *   $-6-1-24-x-#  red color
      *   $-6-1-25-x-#  green color
      *   $-6-1-26-x-#  blue color
@@ -651,13 +651,13 @@ namespace smartlink {
     }
 
     /**
-     * Check the rgb color command from the App.
+     * Check the color picker command from the App.
      * @param s - Bluetooth serial port reads APP string instructions.
      * @param color - r/g/b
      */
-    //% group="RGB color"
+    //% group="Color picker"
     //% weight=83
-    //% block="rgb color data %s equal %color"
+    //% block="color picker data %s equal %color"
     export function rgbColorIsFrame(s: string, color: AppRgbColor): boolean {
         s = s + "#";
         const ok = rgbColorCheckFrame(s, color);
@@ -666,13 +666,13 @@ namespace smartlink {
     }
 
     /**
-     * read the rgb color data from the App.
+     * read the color picker data from the App.
      * @param color - r/g/b
-     * Return rgb color data
+     * Return color picker data
      */
-    //% group="RGB color"
+    //% group="Color picker"
     //% weight=82
-    //% block="read rgb color %color data"
+    //% block="read color picker %color data"
     export function rgbColorValue(color: AppRgbColor): number {
         //if (!rgbColorCheckFrame(rgbColorCachedFrame, color)) return 0;
         return extractRgbColorValue(rgbColorCachedFrame);
