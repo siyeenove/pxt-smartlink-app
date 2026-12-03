@@ -119,13 +119,13 @@ namespace smartlink {
     }
 
     export enum AppSeekBar {
-        //%block="1"
+        //%block="seek bar 1"
         SeekBar1 = 17,
-        //%block="2"
+        //%block="seek bar 2"
         SeekBar2 = 18,
-        //%block="3"
+        //%block="seek bar 3"
         SeekBar3 = 19,
-        //%block="4"
+        //%block="seek bar 4"
         SeekBar4 = 20
     }
 
